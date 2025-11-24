@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atelier de Théorie des Graphes</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+      crossorigin
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="badge">Théorie des graphes</p>
+        <h1>Comprendre les graphes pas à pas</h1>
+        <p>
+          Explore les concepts fondamentaux, visualise des structures et teste-toi
+          avec des mini-exercices interactifs. Aucun prérequis, juste de la curiosité.
+        </p>
+        <div class="hero__cta">
+          <a href="#fundamentaux" class="btn primary">Commencer</a>
+          <a href="#atelier" class="btn ghost">Atelier interactif</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <svg viewBox="0 0 360 320" role="img" aria-label="Graphes stylisés">
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7dd3fc" />
+              <stop offset="100%" stop-color="#c084fc" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#grad)" stroke-width="2" fill="none">
+            <circle cx="60" cy="60" r="40" />
+            <circle cx="260" cy="120" r="55" />
+            <circle cx="160" cy="230" r="65" />
+          </g>
+          <g stroke="#94a3b8" stroke-width="1.5">
+            <line x1="60" y1="60" x2="260" y2="120" />
+            <line x1="260" y1="120" x2="160" y2="230" />
+            <line x1="160" y1="230" x2="60" y2="60" />
+            <line x1="60" y1="60" x2="200" y2="40" />
+            <line x1="260" y1="120" x2="320" y2="220" />
+          </g>
+          <g fill="#0f172a">
+            <circle cx="60" cy="60" r="6" />
+            <circle cx="260" cy="120" r="6" />
+            <circle cx="160" cy="230" r="6" />
+            <circle cx="200" cy="40" r="6" />
+            <circle cx="320" cy="220" r="6" />
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <section id="fundamentaux" class="section grid">
+        <div>
+          <p class="eyebrow">01 — Fondamentaux</p>
+          <h2>Qu'est-ce qu'un graphe&nbsp;?</h2>
+          <p>
+            Un graphe est un ensemble de <strong>sommets</strong> reliés par des
+            <strong>arêtes</strong>. Il permet de modéliser des réseaux sociaux,
+            des routes, des circuits électriques ou encore des dépendances logicielles.
+          </p>
+        </div>
+        <div class="card-list">
+          <article class="card">
+            <h3>Sommets (ou nœuds)</h3>
+            <p>Les entités que l'on relie : villes, comptes sociaux, pages web…</p>
+          </article>
+          <article class="card">
+            <h3>Arêtes</h3>
+            <p>Les relations entre sommets. Elles peuvent être orientées ou non.</p>
+          </article>
+          <article class="card">
+            <h3>Pondération</h3>
+            <p>Une valeur associée à chaque arête : distance, coût, probabilité.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">02 — Typologie</p>
+        <h2>Les familles de graphes à connaître</h2>
+        <div class="timeline">
+          <article>
+            <h3>Graphes simples</h3>
+            <p>Pas de boucles, pas d'arêtes multiples. Le cas le plus courant.</p>
+          </article>
+          <article>
+            <h3>Graphes orientés</h3>
+            <p>Les arêtes ont un sens, on parle alors d'arcs.</p>
+          </article>
+          <article>
+            <h3>Graphes pondérés</h3>
+            <p>Chaque arête possède un poids. Utile pour calculer des coûts.</p>
+          </article>
+          <article>
+            <h3>Graphes bipartis</h3>
+            <p>Les sommets sont séparés en deux groupes sans arête interne.</p>
+          </article>
+          <article>
+            <h3>Graphes complets</h3>
+            <p>Chaque sommet est relié à tous les autres.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section grid">
+        <div>
+          <p class="eyebrow">03 — Représentations</p>
+          <h2>Deux façons courantes de représenter un graphe</h2>
+          <p>
+            Choisis le support en fonction de l'algorithme utilisé ou de la taille du graphe.
+          </p>
+        </div>
+        <div class="representation">
+          <article>
+            <h3>Listes d'adjacence</h3>
+            <p>
+              On stocke pour chaque sommet la liste de ses voisins. Format économe
+              pour les graphes clairsemés.
+            </p>
+            <code>
+              A → B, C<br />
+              B → A, D<br />
+              C → A<br />
+              D → B
+            </code>
+          </article>
+          <article>
+            <h3>Matrices d'adjacence</h3>
+            <p>
+              Tableau n×n où la cellule (i,j) vaut 1 si une arête relie i à j.
+              Idéal pour connaître rapidement l'existence d'une connexion.
+            </p>
+            <code>
+              0 1 1 0<br />
+              1 0 0 1<br />
+              1 0 0 0<br />
+              0 1 0 0
+            </code>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">04 — Algorithmes clés</p>
+        <div class="algorithms">
+          <article>
+            <h3>Parcours en largeur (BFS)</h3>
+            <p>Explore niveau par niveau, idéal pour trouver la distance minimale.</p>
+          </article>
+          <article>
+            <h3>Parcours en profondeur (DFS)</h3>
+            <p>Explore un chemin jusqu'au bout avant de revenir en arrière.</p>
+          </article>
+          <article>
+            <h3>Dijkstra</h3>
+            <p>Calcule le plus court chemin pondéré sans poids négatifs.</p>
+          </article>
+          <article>
+            <h3>Kruskal & Prim</h3>
+            <p>Construisent un arbre couvrant de coût minimal.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="atelier" class="section workshop">
+        <div>
+          <p class="eyebrow">05 — Atelier interactif</p>
+          <h2>Construis ton propre graphe</h2>
+          <p>
+            Ajoute des sommets, relie-les, puis observe la matrice d'adjacence,
+            les degrés et un parcours BFS en direct.
+          </p>
+        </div>
+        <div class="workshop__grid">
+          <div class="workshop__panel">
+            <label>
+              Nombre de sommets
+              <input type="number" id="node-count" min="2" max="12" value="5" />
+            </label>
+            <button id="reset-graph" class="btn primary">Réinitialiser</button>
+            <div class="edge-form">
+              <label>Sommet source</label>
+              <select id="edge-from"></select>
+              <label>Sommet cible</label>
+              <select id="edge-to"></select>
+              <label>
+                Orienté ?
+                <input type="checkbox" id="directed" />
+              </label>
+              <button id="add-edge" class="btn ghost">Ajouter l'arête</button>
+            </div>
+            <p class="hint">Évite les doublons : une arête identique est ignorée.</p>
+          </div>
+          <div class="workshop__panel">
+            <h3>Liste d'adjacence</h3>
+            <pre id="adjacency-list"></pre>
+            <h3>Matrice d'adjacence</h3>
+            <div class="table-wrapper">
+              <table id="adjacency-matrix"></table>
+            </div>
+          </div>
+          <div class="workshop__panel">
+            <h3>Analyse rapide</h3>
+            <ul id="degree-list"></ul>
+            <h3>Parcours BFS</h3>
+            <label>
+              Sommet de départ
+              <select id="bfs-start"></select>
+            </label>
+            <button id="run-bfs" class="btn primary">Lancer BFS</button>
+            <p id="bfs-result" class="bfs-result"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section quiz">
+        <div class="quiz__header">
+          <div>
+            <p class="eyebrow">06 — Mini-quiz</p>
+            <h2>Teste tes connaissances</h2>
+            <p>Choisis un thème puis réponds aux questions pour cumuler des points.</p>
+          </div>
+          <div class="quiz__controls">
+            <label>
+              Thème du quiz
+              <select id="quiz-topic"></select>
+            </label>
+            <div class="quiz__scoreboard">
+              <p>Question <span id="quiz-progress">1 / 1</span></p>
+              <p>Score&nbsp;: <span id="quiz-score">0</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="quiz-card">
+          <p id="quiz-question"></p>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div class="quiz__actions">
+            <button id="next-question" class="btn primary">Question suivante</button>
+            <button id="reset-quiz" class="btn ghost">Recommencer</button>
+          </div>
+          <p id="quiz-feedback" class="quiz-feedback"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Construit avec ❤️ pour apprendre la théorie des graphes.
+        Ressources complémentaires : MIT OCW, GraphTheory.eu, OpenGraph.
+      </p>
+      <p class="copyright">© KEPSU NJOSSU Jules — Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
